@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faze's Flower Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+--moss: #3a4a2e;
+--sage: #7a9467;
+--fern: #5a7a44;
+--leaf: #a8c490;
+--mint: #c8ddb8;
+--cream: #f5f0e8;
+--parchment: #ede8dc;
+--bark: #6b5a3e;
+--earth: #8b7355;
+--gold: #c4a44a;
+--sativa-amber: #d4873a;
+--hybrid-teal: #4a8a7a;
+--indica-plum: #6a4a7a;
+--white: #fafaf7;
+}
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background-color: var(–cream);
+font-family: ‘DM Mono’, monospace;
+color: var(–moss);
+min-height: 100vh;
+position: relative;
+overflow-x: hidden;
+}
+
+/* Botanical texture overlay */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+radial-gradient(ellipse at 20% 20%, rgba(122,148,103,0.08) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 80%, rgba(58,74,46,0.06) 0%, transparent 50%),
+url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%233a4a2e’ fill-opacity=‘0.03’%3E%3Cpath d=‘M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+position: relative;
+z-index: 1;
+max-width: 900px;
+margin: 0 auto;
+padding: 48px 24px;
+}
+
+/* Header */
+header {
+text-align: center;
+margin-bottom: 52px;
+position: relative;
+}
+
+.header-eyebrow {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–sage);
+margin-bottom: 16px;
+}
+
+header h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(36px, 8vw, 64px);
+font-weight: 400;
+color: var(–moss);
+line-height: 1;
+margin-bottom: 8px;
+}
+
+header h1 em {
+font-style: italic;
+color: var(–fern);
+}
+
+.header-divider {
+display: flex;
+align-items: center;
+gap: 16px;
+margin: 20px auto;
+max-width: 320px;
+}
+
+.header-divider::before,
+.header-divider::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(to right, transparent, var(–sage), transparent);
+}
+
+.leaf-icon {
+color: var(–sage);
+font-size: 16px;
+}
+
+.header-sub {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 15px;
+font-style: italic;
+color: var(–earth);
+letter-spacing: 0.05em;
+}
+
+/* Filter tabs */
+.filters {
+display: flex;
+gap: 8px;
+justify-content: center;
+flex-wrap: wrap;
+margin-bottom: 40px;
+}
+
+.filter-btn {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+padding: 8px 20px;
+border: 1px solid currentColor;
+background: transparent;
+cursor: pointer;
+transition: all 0.25s ease;
+border-radius: 2px;
+}
+
+.filter-btn[data-type=“all”] { color: var(–moss); }
+.filter-btn[data-type=“sativa”] { color: var(–sativa-amber); }
+.filter-btn[data-type=“hybrid”] { color: var(–hybrid-teal); }
+.filter-btn[data-type=“indica”] { color: var(–indica-plum); }
+
+.filter-btn.active,
+.filter-btn:hover {
+color: var(–white) !important;
+}
+.filter-btn[data-type=“all”].active,
+.filter-btn[data-type=“all”]:hover { background: var(–moss); border-color: var(–moss); }
+.filter-btn[data-type=“sativa”].active,
+.filter-btn[data-type=“sativa”]:hover { background: var(–sativa-amber); border-color: var(–sativa-amber); }
+.filter-btn[data-type=“hybrid”].active,
+.filter-btn[data-type=“hybrid”]:hover { background: var(–hybrid-teal); border-color: var(–hybrid-teal); }
+.filter-btn[data-type=“indica”].active,
+.filter-btn[data-type=“indica”]:hover { background: var(–indica-plum); border-color: var(–indica-plum); }
+
+/* Terpene filter */
+.terp-filter-wrap {
+text-align: center;
+margin-bottom: 40px;
+}
+
+.terp-filter-label {
+font-size: 9px;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–sage);
+margin-bottom: 10px;
+}
+
+.terp-chips {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+justify-content: center;
+}
+
+.terp-chip {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 5px 12px;
+border: 1px solid var(–leaf);
+border-radius: 100px;
+background: transparent;
+color: var(–fern);
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.terp-chip:hover,
+.terp-chip.active {
+background: var(–leaf);
+color: var(–moss);
+border-color: var(–leaf);
+}
+
+/* Results count */
+.results-info {
+text-align: center;
+font-size: 10px;
+letter-spacing: 0.2em;
+color: var(–sage);
+margin-bottom: 32px;
+text-transform: uppercase;
+}
+
+/* Card grid */
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 20px;
+}
+
+.card {
+background: var(–white);
+border: 1px solid rgba(90,122,68,0.15);
+border-radius: 4px;
+overflow: hidden;
+cursor: pointer;
+transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+position: relative;
+}
+
+.card:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 40px rgba(58,74,46,0.15);
+}
+
+.card.hidden {
+display: none;
+}
+
+.card-accent {
+height: 3px;
+width: 100%;
+}
+.card[data-type=“sativa”] .card-accent { background: var(–sativa-amber); }
+.card[data-type=“hybrid”] .card-accent { background: var(–hybrid-teal); }
+.card[data-type=“indica”] .card-accent { background: var(–indica-plum); }
+
+.card-body {
+padding: 24px 20px 20px;
+}
+
+.card-type {
+font-size: 9px;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+margin-bottom: 8px;
+font-weight: 400;
+}
+.card[data-type=“sativa”] .card-type { color: var(–sativa-amber); }
+.card[data-type=“hybrid”] .card-type { color: var(–hybrid-teal); }
+.card[data-type=“indica”] .card-type { color: var(–indica-plum); }
+
+.card-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+font-weight: 700;
+color: var(–moss);
+line-height: 1.15;
+margin-bottom: 14px;
+}
+
+.card-parents {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 13px;
+font-style: italic;
+color: var(–earth);
+margin-bottom: 14px;
+line-height: 1.5;
+border-left: 2px solid var(–mint);
+padding-left: 10px;
+}
+
+.terp-list {
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+}
+
+.terp-tag {
+font-size: 8px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 3px 8px;
+background: var(–parchment);
+color: var(–fern);
+border-radius: 2px;
+border: 1px solid var(–mint);
+}
+
+.terp-tag.highlight {
+background: var(–leaf);
+color: var(–moss);
+border-color: var(–sage);
+font-weight: bold;
+}
+
+/* Empty state */
+.empty-state {
+grid-column: 1 / -1;
+text-align: center;
+padding: 60px 20px;
+display: none;
+}
+
+.empty-state.visible {
+display: block;
+}
+
+.empty-state p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-style: italic;
+color: var(–sage);
+}
+
+/* Search */
+.search-wrap {
+max-width: 340px;
+margin: 0 auto 32px;
+position: relative;
+}
+
+.search-input {
+width: 100%;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.1em;
+padding: 12px 16px 12px 40px;
+border: 1px solid var(–leaf);
+border-radius: 2px;
+background: var(–white);
+color: var(–moss);
+outline: none;
+transition: border-color 0.2s;
+}
+
+.search-input::placeholder { color: var(–sage); opacity: 0.6; }
+.search-input:focus { border-color: var(–fern); }
+
+.search-icon {
+position: absolute;
+left: 14px;
+top: 50%;
+transform: translateY(-50%);
+color: var(–sage);
+font-size: 13px;
+pointer-events: none;
+}
+
+/* Footer */
+footer {
+text-align: center;
+margin-top: 64px;
+padding-top: 32px;
+border-top: 1px solid var(–mint);
+}
+
+footer p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 12px;
+font-style: italic;
+color: var(–sage);
+letter-spacing: 0.05em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+animation: fadeIn 0.4s ease both;
+}
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<header>
+<p class="header-eyebrow">Faze's Harm Reduction · Menomonie, WI</p>
+<h1>Flower <em>Menu</em></h1>
+<div class="header-divider">
+<span class="leaf-icon">✦</span>
+</div>
+<p class="header-sub">THCA Hemp Flower · Sativa · Hybrid · Indica</p>
+</header>
+
+<div class="search-wrap">
+<span class="search-icon">⌕</span>
+<input class="search-input" type="text" id="searchInput" placeholder="Search strains, parents, terpenes...">
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-type="all">All</button>
+<button class="filter-btn" data-type="sativa">Sativa</button>
+<button class="filter-btn" data-type="hybrid">Hybrid</button>
+<button class="filter-btn" data-type="indica">Indica</button>
+</div>
+
+<div class="terp-filter-wrap">
+<p class="terp-filter-label">Filter by terpene</p>
+<div class="terp-chips" id="terpChips"></div>
+</div>
+
+<p class="results-info" id="resultsInfo">Loading...</p>
+
+<div class="grid" id="grid"></div>
+<div class="empty-state" id="emptyState"><p>No strains match your search. Try adjusting your filters.</p></div>
+
+<footer>
+<p>All products contain hemp-derived THCA · Must be 21+ to purchase · Ask staff about current stock</p>
+</footer>
+
+</div>
+
+<script>
+const strains = [
+// SATIVA
+{ name: "Lodi Dodi", type: "sativa", parents: "Gorilla Glue #4 × Mt. Rainier", terps: ["Terpinolene","Caryophyllene","Myrcene"] },
+{ name: "Orange Biscuit", type: "sativa", parents: "Forum Stomper × Orange Diesel", terps: ["Myrcene","Humulene","Bisabolol","Caryophyllene"] },
+{ name: "The Real McCoy", type: "sativa", parents: "Skunk #1 × Hawaiian", terps: ["Myrcene","Pinene","Caryophyllene"] },
+{ name: "Gas Station Sushi", type: "sativa", parents: "High Octane OG × Kush Mintz", terps: ["Limonene","Myrcene","Humulene"] },
+{ name: "Strawberry Runtz", type: "sativa", parents: "Kushberries × White Runtz", terps: ["Limonene","Caryophyllene","Linalool","Myrcene","Bisabolol"] },
+{ name: "Dirty Taxi", type: "sativa", parents: "Chem I-95 × GMO", terps: ["Limonene","Myrcene","Caryophyllene","Humulene","Pinene"] },
+{ name: "Nurse Jackie", type: "sativa", parents: "Jack The Ripper × Medicine Woman", terps: ["Terpinolene","Myrcene","Caryophyllene"] },
+{ name: "Mint Julep", type: "sativa", parents: "Mint Chocolate Chip × Kosher Kush", terps: ["Limonene","Caryophyllene","Myrcene","Linalool"] },
+{ name: "Zushi", type: "sativa", parents: "Zkittlez × Kush Mints", terps: ["Limonene","Caryophyllene","Myrcene"] },
+{ name: "Shamrock Cake", type: "sativa", parents: "Fortune Cookies × Wedding Mints", terps: ["Limonene","Myrcene","Caryophyllene"] },
+{ name: "Maple Pancakes", type: "sativa", parents: "London Pound Cake × Kush Mintz", terps: ["Caryophyllene","Limonene","Linalool","Myrcene"] },
+{ name: "The Mission", type: "sativa", parents: "Harlequin × Frisco OG", terps: ["Limonene","Caryophyllene","Pinene"] },
+{ name: "Dalai Lima", type: "sativa", parents: "Super Silver Haze × S.A.G.E.", terps: ["Limonene","Pinene","Caryophyllene","Humulene"] },
+{ name: "Rootbeer", type: "sativa", parents: "Headband × OG Coffee", terps: ["Myrcene","Caryophyllene","Limonene","Ocimene"] },
+// HYBRID
+{ name: "Billy The Kid", type: "hybrid", parents: "Super Lemon Haze × Exodus Cheese", terps: ["Limonene","Pinene","Caryophyllene","Phellandrene"] },
+{ name: "Zoolato", type: "hybrid", parents: "Gelato × Zkittlez", terps: ["Humulene","Caryophyllene","Limonene","Myrcene"] },
+{ name: "Mac 1", type: "hybrid", parents: "Alien Cookies × (Colombian × Starfighter)", terps: ["Limonene","Pinene","Caryophyllene"] },
+{ name: "Bananaconda", type: "hybrid", parents: "Snake Cake Dual OG #4", terps: ["Limonene","Myrcene","Caryophyllene"] },
+{ name: "Mango Smoothie", type: "hybrid", parents: "Mango Kush × KC33", terps: ["Myrcene","Caryophyllene","Limonene"] },
+{ name: "Lemon Tree", type: "hybrid", parents: "Lemon Skunk × Sour Diesel", terps: ["Limonene","Myrcene","Caryophyllene"] },
+{ name: "5 Loco", type: "hybrid", parents: "Chemdawg × OG Kush × Girl Scout Cookies × Sour Diesel × Blue Dream", terps: ["Limonene","Linalool","Caryophyllene","Myrcene","Pinene"] },
+{ name: "Road Head", type: "hybrid", parents: "Sundae Driver × Zoap", terps: ["Limonene","Caryophyllene","Myrcene"] },
+{ name: "Think Tank", type: "hybrid", parents: "Tea Time × High Mars", terps: [] },
+{ name: "Pink Zaza", type: "hybrid", parents: "Pink Runtz × Georgia Pie", terps: ["Limonene","Linalool","Caryophyllene"] },
+{ name: "Princess Peach", type: "hybrid", parents: "Legend OG × Peach Romulan", terps: ["Limonene","Myrcene","Caryophyllene"] },
+{ name: "Birkin Bag", type: "hybrid", parents: "PB Kush × Jelly", terps: ["Caryophyllene","Limonene","Myrcene"] },
+{ name: "Off White Gelato", type: "hybrid", parents: "Off White × Gelato #33", terps: ["Pinene","Myrcene"] },
+{ name: "Purple Pop Rocks", type: "hybrid", parents: "Rainbow Beltz × Permanent Marker", terps: ["Limonene","Caryophyllene","Linalool"] },
+{ name: "Duct Tape", type: "hybrid", parents: "Original Glue × Do-Si-Dos", terps: ["Limonene","Caryophyllene","Myrcene"] },
+{ name: "Thin Mint", type: "hybrid", parents: "F1 Durban Poison × OG Kush", terps: ["Caryophyllene","Limonene","Linalool"] },
+{ name: "Papaya Slapper", type: "hybrid", parents: "Papaya Syrup × Slap Funk", terps: ["Myrcene","Limonene","Caryophyllene"] },
+{ name: "Gelato Rain", type: "hybrid", parents: "Sunset Sherbet × Thin Mint Girl Scout Cookies", terps: ["Caryophyllene","Limonene","Humulene"] },
+{ name: "Banana Runtz", type: "hybrid", parents: "Zkittlez × Gelato #41", terps: ["Limonene","Linalool","Caryophyllene"] },
+{ name: "Molotov Cocktail", type: "hybrid", parents: "Alien Kush × Las Vegas Purple Kush × Alien Dog", terps: ["Limonene","Linalool","Caryophyllene"] },
+{ name: "Sharpie", type: "hybrid", parents: "Permanent Marker × Zoap", terps: ["Caryophyllene","Limonene","Myrcene"] },
+// INDICA
+{ name: "Grape Gasser", type: "indica", parents: "Unknown Indica Parents", terps: ["Linalool","Geraniol","Myrcene"] },
+{ name: "Girl Scout Wookies", type: "indica", parents: "Girl Scout Cookies × The White", terps: ["Limonene","Linalool","Myrcene"] },
+{ name: "White Truffle", type: "indica", parents: "Original Glue × Peanut Butter Breath", terps: ["Caryophyllene","Limonene","Humulene"] },
+{ name: "Glitter Bomb", type: "indica", parents: "Grape Gas × OG Kush Breath × Blueberry Headband", terps: ["Limonene","Myrcene","Caryophyllene"] },
+{ name: "Tropical Starburst", type: "indica", parents: "Pineapple Express × Deep Chunk", terps: ["Myrcene","Caryophyllene","Pinene"] },
+{ name: "Burnt Toast", type: "indica", parents: "Girl Scout Cookies × French Toast", terps: ["Caryophyllene","Limonene","Myrcene"] },
+{ name: "Slapz", type: "indica", parents: "Runtz × Grease Monkey", terps: ["Caryophyllene","Limonene","Myrcene","Humulene","Linalool"] },
+{ name: "B Zushi", type: "indica", parents: "Zkittlez × Kush Mints", terps: ["Limonene","Caryophyllene"] },
+{ name: "City of God", type: "indica", parents: "NYC Diesel × God Bud", terps: ["Myrcene","Pinene","Caryophyllene"] },
+{ name: "Mac Miller", type: "indica", parents: "The White × MAC", terps: ["Pinene","Myrcene"] },
+{ name: "Purple Rockstar", type: "indica", parents: "BC Rockstar × OG Kush", terps: ["Myrcene","Caryophyllene","Limonene"] },
+{ name: "Purple Urkle", type: "indica", parents: "Mendocino Purps × Unknown Parents", terps: ["Myrcene","Pinene","Caryophyllene","Humulene","Ocimene"] },
+{ name: "G.M.O.", type: "indica", parents: "Chemdawg × Girl Scout Cookies", terps: ["Caryophyllene","Limonene","Myrcene","Nerolidol"] },
+];
+
+// Collect all unique terpenes
+const allTerps = [...new Set(strains.flatMap(s => s.terps))].filter(Boolean).sort();
+
+let activeType = "all";
+let activeTerp = null;
+let searchQuery = "";
+
+// Build terpene chips
+const terpChipsEl = document.getElementById('terpChips');
+allTerps.forEach(t => {
+const chip = document.createElement('button');
+chip.className = 'terp-chip';
+chip.textContent = t;
+chip.dataset.terp = t;
+chip.addEventListener('click', () => {
+activeTerp = (activeTerp === t) ? null : t;
+document.querySelectorAll('.terp-chip').forEach(c => c.classList.toggle('active', c.dataset.terp === activeTerp));
+render();
+});
+terpChipsEl.appendChild(chip);
+});
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+activeType = btn.dataset.type;
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+render();
+});
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+searchQuery = e.target.value.toLowerCase();
+render();
+});
+
+function render() {
+const grid = document.getElementById('grid');
+const emptyState = document.getElementById('emptyState');
+grid.innerHTML = '';
+
+const filtered = strains.filter(s => {
+const typeMatch = activeType === 'all' || s.type === activeType;
+const terpMatch = !activeTerp || s.terps.map(t=>t.toLowerCase()).includes(activeTerp.toLowerCase());
+const searchMatch = !searchQuery ||
+s.name.toLowerCase().includes(searchQuery) ||
+s.parents.toLowerCase().includes(searchQuery) ||
+s.terps.some(t => t.toLowerCase().includes(searchQuery));
+return typeMatch && terpMatch && searchMatch;
+});
+
+document.getElementById('resultsInfo').textContent = `${filtered.length} strain${filtered.length !== 1 ? 's' : ''} found`;
+
+if (filtered.length === 0) {
+emptyState.classList.add('visible');
+return;
+}
+emptyState.classList.remove('visible');
+
+filtered.forEach((strain, i) => {
+const card = document.createElement('div');
+card.className = 'card';
+card.dataset.type = strain.type;
+card.style.animationDelay = `${i * 0.04}s`;
+
+const terpTags = strain.terps.length > 0
+? strain.terps.map(t => `<span class="terp-tag${activeTerp && t.toLowerCase() === activeTerp.toLowerCase() ? ' highlight' : ''}">${t}</span>`).join('')
+: `<span class="terp-tag" style="font-style:italic;opacity:0.6;">terpenes unknown</span>`;
+
+card.innerHTML = `
+<div class="card-accent"></div>
+<div class="card-body">
+<div class="card-type">${strain.type}</div>
+<div class="card-name">${strain.name}</div>
+<div class="card-parents">${strain.parents}</div>
+<div class="terp-list">${terpTags}</div>
+</div>
+`;
+grid.appendChild(card);
+});
+}
+
+render();
+</script>
+
+</body>
+</html>
